@@ -1,0 +1,92 @@
+[
+  {
+    "category": "vedic",
+    "title": "The Brihat Jataka",
+    "author": "Varahamihira",
+    "license": "public_domain",
+    "download_allowed": true,
+    "url": "https://archive.org/download/brihatjataka00varaiala/brihatjataka00varaiala.pdf",
+    "notes": "English edition (1905), public domain source."
+  },
+  {
+    "category": "western",
+    "title": "Ptolemy's Tetrabiblos or Quadripartite",
+    "author": "Claudius Ptolemy",
+    "license": "public_domain",
+    "download_allowed": true,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Ptolemy%27s_Tetrabiblos_or_Quadripartite_%281822%29.pdf",
+    "notes": "Wikimedia Commons public-domain scan."
+  },
+  {
+    "category": "tarot",
+    "title": "The Pictorial Key to the Tarot",
+    "author": "A. E. Waite",
+    "license": "public_domain",
+    "download_allowed": true,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/The_Pictorial_Key_to_the_Tarot.pdf",
+    "notes": "Wikimedia Commons public-domain scan."
+  },
+  {
+    "category": "palmistry",
+    "title": "Cheiro's Language of the Hand",
+    "author": "Cheiro",
+    "license": "public_domain",
+    "download_allowed": true,
+    "url": "https://archive.org/download/cheiroslanguageo00chei_1/cheiroslanguageo00chei_1.pdf",
+    "notes": "Library of Congress scan via Internet Archive."
+  },
+  {
+    "category": "kp",
+    "title": "KP Reader (Volumes 1-6)",
+    "author": "K.S. Krishnamurti",
+    "license": "copyright_restricted",
+    "download_allowed": false,
+    "url": "",
+    "notes": "Provide a legally licensed PDF to include in RAG."
+  },
+  {
+    "category": "lal_kitab",
+    "title": "Lal Kitab (1939 Edition)",
+    "author": "Pandit Roop Chand Joshi",
+    "license": "copyright_restricted",
+    "download_allowed": false,
+    "url": "",
+    "notes": "Provide a legally licensed PDF to include in RAG."
+  },
+  {
+    "category": "nadi",
+    "title": "Bhrigu Samhita",
+    "author": "Traditional Attribution",
+    "license": "copyright_or_unclear",
+    "download_allowed": false,
+    "url": "",
+    "notes": "Rights status varies by edition; add only verified licensed copies."
+  },
+  {
+    "category": "numerology",
+    "title": "The Complete Book of Numerology",
+    "author": "David Phillips",
+    "license": "copyright_restricted",
+    "download_allowed": false,
+    "url": "",
+    "notes": "Provide a legally licensed PDF to include in RAG."
+  },
+  {
+    "category": "vastu",
+    "title": "Vastu Shastra (Mayamata)",
+    "author": "Maya Danava",
+    "license": "copyright_or_unclear",
+    "download_allowed": false,
+    "url": "",
+    "notes": "Use a rights-cleared translation or publisher-approved PDF."
+  },
+  {
+    "category": "modern",
+    "title": "Astrology, Psychology and the Four Elements",
+    "author": "Stephen Arroyo",
+    "license": "copyright_restricted",
+    "download_allowed": false,
+    "url": "",
+    "notes": "Provide a legally licensed PDF to include in RAG."
+  }
+]

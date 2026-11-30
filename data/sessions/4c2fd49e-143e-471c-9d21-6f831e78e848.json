@@ -1,0 +1,14 @@
+{
+  "id": "4c2fd49e-143e-471c-9d21-6f831e78e848",
+  "user_id": "38b7b8bd-02d0-47eb-a300-2d702515b580",
+  "service_id": "kp",
+  "created_at": "2025-12-01T09:51:39.054903",
+  "messages": [
+    {
+      "id": "0cc393bb-5a0e-4a59-8b8e-afefd838bbc2",
+      "role": "user",
+      "content": "How can I improve my finances based on my dasha?",
+      "timestamp": "2025-12-01T09:51:39.054903"
+    }
+  ]
+}

@@ -1,700 +1,552 @@
-import {
-  parseInputs,
-  julianDate,
-  calculatePlanets,
-  calculateAscendant,
-  calculateHouses,
-  calculateVimshottariDasha,
-  generateSVGWheel,
-  buildKpTable,
-  organizeHouses,
-} from './astro.js';
+/* ═══════════════════════════════════════════════════════════════
+   Astrix – main.js  (complete rewrite)
+   ═══════════════════════════════════════════════════════════════ */
 
-const NOMINATIM_ENDPOINT = 'https://nominatim.openstreetmap.org/search';
-const USER_AGENT = 'KPAstrologyApp/1.0';
+const $ = id => document.getElementById(id);
+let chartRenderer = null;
+let chartSelector = null;
+let chartModulesLoaded = false;
+let activeChartType = 'D1';
 
+// ── Constants ─────────────────────────────────────────────────
+const SERVICES = [
+  { id: 'vedic',      name: 'Vedic',           icon: 'sun',         desc: 'Traditional Jyotish' },
+  { id: 'kp',         name: 'KP System',       icon: 'target',      desc: 'Krishnamurti Paddhati' },
+  { id: 'lal_kitab',  name: 'Lal Kitab',       icon: 'book-open',   desc: 'Red Book remedies' },
+  { id: 'nadi',       name: 'Nadi',            icon: 'scroll',      desc: 'Palm leaf reading' },
+  { id: 'numerology', name: 'Numerology',      icon: 'hash',        desc: 'Number vibrations' },
+  { id: 'tarot',      name: 'Tarot',           icon: 'layers',      desc: 'Card divination' },
+  { id: 'aura',       name: 'Aura',            icon: 'eye',         desc: 'Energy field reading' },
+  { id: 'dreams',     name: 'Dream Analysis',  icon: 'cloud-moon',  desc: 'Dream interpretation' },
+  { id: 'palmistry',  name: 'Palmistry',       icon: 'hand',        desc: 'Palm line reading' },
+  { id: 'mole',       name: 'Mole Reading',    icon: 'circle-dot',  desc: 'Mole astrology' },
+  { id: 'face',       name: 'Face Reading',    icon: 'scan-face',   desc: 'Physiognomy' },
+];
+
+const QUICK_QUESTIONS = [
+  { text: "Today's guidance",      q: 'What does the universe have in store for me today?' },
+  { text: 'Career insights',       q: 'What do the planets say about my career right now?' },
+  { text: 'Love & relationships',  q: 'Tell me about my love and relationship prospects.' },
+  { text: 'Health outlook',        q: 'What should I be aware of regarding my health?' },
+  { text: 'Financial forecast',    q: 'What is my financial outlook based on my chart?' },
+  { text: 'Lucky period',          q: 'When is my next lucky period coming?' },
+];
+
+const BOOKS = [
+  { title:'Brihat Parashara Hora Shastra', author:'Sage Parashara', cats:['vedic','predictive'], ai:true,
+    desc:'Foundational classical manual for Vedic natal & predictive rules.' },
+  { title:'Phaladeepika', author:'Mantreshwara', cats:['vedic','predictive'], ai:true,
+    desc:'Classic system of rules for interpretation and predictive technique.' },
+  { title:'Jataka Parijata', author:'Vaidyanatha Dikshita', cats:['vedic'], ai:true,
+    desc:'Comprehensive Vedic natal manual with detailed planetary combinations.' },
+  { title:'Saravali', author:'Kalyana Varma', cats:['vedic'], ai:true,
+    desc:'Extensive classical reference covering all aspects of natal chart interpretation.' },
+  { title:'The Astrology of Personality', author:'Dane Rudhyar', cats:['western'], ai:false,
+    desc:'Classic intro to psychological/natal reading.' },
+  { title:'Hellenistic Astrology', author:'Chris Brennan', cats:['western','predictive'], ai:true,
+    desc:'Modern synthesis of ancient techniques. Sect, time-lord systems, profections.' },
+  { title:'Christian Astrology', author:'William Lilly', cats:['horary','western'], ai:true,
+    desc:'17th-century practical manual for horary & natal judgement.' },
+  { title:'Planets in Transit', author:'Robert Hand', cats:['predictive','western'], ai:true,
+    desc:'Detailed interpretive catalogue of planetary transits.' },
+];
+
+// ── State ─────────────────────────────────────────────────────
 const state = {
-  messages: [],
-  recording: false,
-  mediaRecorder: null,
-  mediaChunks: [],
-  selectedLocation: null,
-  locationCandidates: [],
-  profile: loadProfile(),
-  currentChart: null,
-  activeTab: 'chat', // 'chat' or 'dashboard'
+  profileId: localStorage.getItem('astrix_profile_id') || null,
+  profile: null,
+  mode: 'vedic',
+  lang: 'english',
+  sessionId: null,
+  typing: false,
+  locCandidates: [],
+  selectedLoc: null,
 };
 
-// DOM Elements
-const chatSection = document.getElementById('chatSection');
-const dashboardSection = document.getElementById('dashboardSection');
-const navChat = document.getElementById('navChat');
-const navChart = document.getElementById('navChart');
+// ── Init ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  initDate();
+  renderQuickChips();
+  renderServices();
+  bindNav();
+  bindModePanel();
+  bindLanguageToggle();
+  bindChat();
+  bindOnboarding();
+  bindLocationSearch();
+  renderLibrary();
 
-const chatThread = document.getElementById('chatThread');
-const chatInput = document.getElementById('chatInput');
-const sendBtn = document.getElementById('sendBtn');
-const micBtn = document.getElementById('micBtn');
+  // Check if user is already registered
+  if (state.profileId) {
+    fetchProfile(state.profileId);
+  } else {
+    hideLoader();
+  }
+});
 
-const birthModal = document.getElementById('birthModal');
-const closeModalBtn = document.getElementById('closeModalBtn');
-const birthForm = document.getElementById('birthForm');
-const locationInput = document.getElementById('locationInput');
-const suggestionsEl = document.getElementById('locationSuggestions');
-const toastEl = document.getElementById('toast');
-
-// Dashboard Elements
-const birthCard = document.getElementById('birthCard');
-const chartContainer = document.getElementById('chartContainer');
-const createChartBtn = document.getElementById('createChartBtn');
-const editBirthBtn = document.getElementById('editBirthBtn');
-
-function loadProfile() {
-  try {
-    const raw = localStorage.getItem('astroProfile');
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) { return null; }
+// ── Helpers ───────────────────────────────────────────────────
+function hideLoader() { $('appLoader').style.display = 'none'; }
+function showLoader(text) {
+  $('loaderText').textContent = text || 'Aligning stars...';
+  $('appLoader').style.display = 'flex';
 }
 
-function saveProfile(profile) {
-  state.profile = profile;
-  localStorage.setItem('astroProfile', JSON.stringify(profile));
-  updateDashboard();
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  setTimeout(() => toastEl.classList.remove('show'), 3000);
+function initDate() {
+  const d = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  if ($('dateDisplay')) $('dateDisplay').textContent = d.toLocaleDateString('en-IN', opts);
 }
 
-function formatTime(date) {
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+// ── Navigation ────────────────────────────────────────────────
+function bindNav() {
+  document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
 }
 
-// Navigation Logic (Mobile)
-function switchTab(tab) {
-  state.activeTab = tab;
-  if (window.innerWidth <= 900) {
-    if (tab === 'chat') {
-      chatSection.style.display = 'flex';
-      dashboardSection.classList.remove('active');
-      navChat.classList.add('active');
-      navChart.classList.remove('active');
-    } else {
-      chatSection.style.display = 'none';
-      dashboardSection.classList.add('active');
-      navChat.classList.remove('active');
-      navChart.classList.add('active');
+function switchView(viewId) {
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn[data-view]').forEach(b => b.classList.remove('active'));
+
+  const panel = $('view-' + viewId);
+  if (panel) panel.classList.add('active');
+
+  const navBtn = document.querySelector(`.nav-btn[data-view="${viewId}"]`);
+  if (navBtn) navBtn.classList.add('active');
+
+  if (viewId === 'library') renderLibrary();
+  closeModePanel();
+  lucide.createIcons();
+}
+
+// ── Mode Panel ────────────────────────────────────────────────
+function bindModePanel() {
+  $('modeToggleBtn')?.addEventListener('click', toggleModePanel);
+  $('modePanelClose')?.addEventListener('click', closeModePanel);
+  $('modeSearchInput')?.addEventListener('input', e => renderServices(e.target.value));
+}
+
+function bindLanguageToggle() {
+  const btn = $('langToggleBtn');
+  if (!btn) return;
+  btn.classList.toggle('active', state.lang === 'hinglish');
+  btn.addEventListener('click', () => {
+    state.lang = state.lang === 'hinglish' ? 'english' : 'hinglish';
+    btn.classList.toggle('active', state.lang === 'hinglish');
+    toast(`Language: ${state.lang === 'hinglish' ? 'Hinglish' : 'English'}`);
+  });
+}
+
+function toggleModePanel() {
+  $('modePanel').classList.toggle('open');
+}
+function closeModePanel() {
+  $('modePanel').classList.remove('open');
+}
+
+function renderServices(filter = '') {
+  const list = $('serviceList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  const filtered = SERVICES.filter(s =>
+    s.name.toLowerCase().includes(filter.toLowerCase()) ||
+    s.id.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  filtered.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'svc-btn' + (s.id === state.mode ? ' active' : '');
+    btn.innerHTML = `
+      <div class="svc-icon"><i data-lucide="${s.icon}"></i></div>
+      <div class="svc-info">
+        <span class="svc-name">${s.name}</span>
+        <span class="svc-desc">${s.desc}</span>
+      </div>
+    `;
+    btn.addEventListener('click', () => selectMode(s.id));
+    list.appendChild(btn);
+  });
+  lucide.createIcons();
+}
+
+function selectMode(id) {
+  state.mode = id;
+  const svc = SERVICES.find(s => s.id === id);
+  if ($('activeModeName')) $('activeModeName').textContent = svc?.name || 'Oracle';
+  renderServices();
+  closeModePanel();
+  toast(`Mode: ${svc?.name || id}`);
+}
+
+// ── Quick Chips ───────────────────────────────────────────────
+function renderQuickChips() {
+  const row = $('quickChips');
+  if (!row) return;
+  row.innerHTML = QUICK_QUESTIONS.map(q =>
+    `<button class="chip-btn" data-q="${q.q}">${q.text}</button>`
+  ).join('');
+  row.querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchView('chat');
+      $('chatInput').value = btn.dataset.q;
+      handleSend();
+    });
+  });
+}
+
+// ── Onboarding ────────────────────────────────────────────────
+let currentStep = 1;
+
+function bindOnboarding() {
+  $('beginBtn')?.addEventListener('click', () => {
+    currentStep = 1;
+    updateStepDots();
+    showStep(1);
+    $('onboardingModal').classList.remove('hidden');
+    lucide.createIcons();
+  });
+
+  $('onboardForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    await submitOnboarding();
+  });
+}
+
+function goStep(step) {
+  if (step > currentStep) {
+    if (currentStep === 1) {
+      const name = $('nameInput')?.value?.trim();
+      if (!name || name.length < 2) { toast('Please enter your name.'); $('nameInput')?.focus(); return; }
+    }
+    if (currentStep === 2) {
+      if (!$('birthDate')?.value) { toast('Enter your birth date.'); return; }
+      if (!$('birthTime')?.value) { toast('Enter your birth time.'); return; }
     }
   }
+  currentStep = step;
+  showStep(step);
+  updateStepDots();
+  lucide.createIcons();
+}
+window.goStep = goStep;
+
+function showStep(n) {
+  document.querySelectorAll('.onboard-step').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`.onboard-step[data-step="${n}"]`);
+  if (target) target.classList.add('active');
 }
 
-navChat.addEventListener('click', () => switchTab('chat'));
-navChart.addEventListener('click', () => switchTab('dashboard'));
+function updateStepDots() {
+  document.querySelectorAll('.step-dot').forEach(d => {
+    const s = parseInt(d.dataset.s);
+    d.className = 'step-dot';
+    if (s === currentStep) d.classList.add('active');
+    else if (s < currentStep) d.classList.add('done');
+  });
+}
 
-// Chat Rendering
-function renderMessage(msg) {
-  const div = document.createElement('div');
-  div.className = `message ${msg.role}`;
-  div.id = msg.id;
-  
-  let contentHtml = '';
-  
-  if (msg.audioUrl) {
-    contentHtml += `<audio controls src="${msg.audioUrl}"></audio>`;
+async function submitOnboarding() {
+  const name = $('nameInput')?.value?.trim();
+  const date = $('birthDate')?.value;
+  const time = $('birthTime')?.value;
+  const lat = $('latField')?.value;
+  const lon = $('lonField')?.value;
+  const place = $('placeLabelField')?.value || $('locationSearch')?.value;
+  const referral = $('referralInput')?.value?.trim();
+  const localDateTime = new Date(`${date}T${time}`);
+  const timezoneOffsetMin = Number.isNaN(localDateTime.getTime())
+    ? new Date().getTimezoneOffset()
+    : localDateTime.getTimezoneOffset();
+
+  if (!name || !date || !time) { toast('Fill in all required fields.'); return; }
+  if (!lat || !lon) { toast('Please select a location from the dropdown.'); return; }
+
+  showLoader('Casting your natal chart...');
+  $('onboardingModal').classList.add('hidden');
+
+  try {
+    const res = await fetch('/api/onboard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name, birth_date: date, birth_time: time,
+        lat: parseFloat(lat), lon: parseFloat(lon),
+        place_label: place, referral_code: referral,
+        timezone_offset_min: timezoneOffsetMin
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Onboarding failed');
+    state.profileId = data.profile_id;
+    localStorage.setItem('astrix_profile_id', data.profile_id);
+    state.profile = data.profile || data;
+    enterApp();
+    toast('Welcome, ' + name + '! ✨');
+  } catch (err) {
+    hideLoader();
+    $('onboardingModal').classList.remove('hidden');
+    $('onboardError').textContent = err.message;
+    $('onboardError').style.display = 'block';
+    toast(err.message);
   }
-  
-  if (msg.text) {
-    // Simple markdown-like parsing for bold
-    const formatted = msg.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    contentHtml += `<div class="message-content">${formatted}</div>`;
+}
+
+// ── Location Search ───────────────────────────────────────────
+let locDebounce;
+function bindLocationSearch() {
+  $('locationSearch')?.addEventListener('input', e => {
+    clearTimeout(locDebounce);
+    const q = e.target.value.trim();
+    if (q.length < 3) { $('locationSuggestions').style.display = 'none'; return; }
+    locDebounce = setTimeout(() => searchLocation(q), 350);
+  });
+}
+
+async function searchLocation(q) {
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=5`);
+    const results = await res.json();
+    const dd = $('locationSuggestions');
+    if (!results.length) { dd.style.display = 'none'; return; }
+    dd.style.display = 'block';
+    dd.innerHTML = results.map((r, i) =>
+      `<div class="suggestion-item" data-idx="${i}">${r.display_name}</div>`
+    ).join('');
+    dd.querySelectorAll('.suggestion-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const r = results[parseInt(item.dataset.idx)];
+        $('locationSearch').value = r.display_name;
+        $('latField').value = r.lat;
+        $('lonField').value = r.lon;
+        $('placeLabelField').value = r.display_name;
+        state.selectedLoc = r;
+        dd.style.display = 'none';
+      });
+    });
+  } catch { /* fail silently */ }
+}
+
+// ── Profile Fetch ─────────────────────────────────────────────
+async function fetchProfile(id) {
+  try {
+    const res = await fetch(`/api/profile/${id}`);
+    if (!res.ok) throw new Error();
+    state.profile = await res.json();
+    enterApp();
+  } catch {
+    localStorage.removeItem('astrix_profile_id');
+    state.profileId = null;
+    hideLoader();
   }
-  
-  const time = formatTime(new Date());
-  
-  div.innerHTML = `
-    ${contentHtml}
-    <div class="message-meta">
-      <span>${time}</span>
-    </div>
-  `;
-  
-  chatThread.appendChild(div);
-  // chatThread.scrollTop = chatThread.scrollHeight; // Autoscroll disabled
 }
 
-function addMessage(msg) {
-  const id = crypto.randomUUID();
-  const message = { ...msg, id };
-  state.messages.push(message);
-  renderMessage(message);
-  return id;
+function enterApp() {
+  $('landingPage').style.opacity = '0';
+  setTimeout(() => {
+    $('landingPage').style.display = 'none';
+    $('appContainer').classList.remove('hidden');
+    populateProfile();
+    initChartWorkspace();
+    hideLoader();
+    lucide.createIcons();
+  }, 500);
 }
 
-function showTyping() {
+function populateProfile() {
+  const p = state.profile;
+  if (!p) return;
+  const birth = p.birth_details || {};
+  $('pName').textContent = p.name || '—';
+  $('pLocation').textContent = p.place_label || birth.place_label || '—';
+  $('pDate').textContent = p.birth_date || birth.date || '—';
+  $('pTime').textContent = p.birth_time || birth.time || '—';
+  $('pQuestions').textContent = p.questions_remaining ?? '5';
+  $('pReferral').textContent = p.referral_code || '—';
+  $('pId').textContent = state.profileId || '—';
+}
+
+async function initChartWorkspace() {
+  if (!state.profile?.chart) return;
+  try {
+    if (!chartModulesLoaded) {
+      const [rendererModule, selectorModule] = await Promise.all([
+        import('/static/chart_renderer.js'),
+        import('/static/chart_selector.js'),
+      ]);
+      chartRenderer = new rendererModule.ChartRenderer('chartContainer');
+      chartSelector = new selectorModule.ChartSelector('chartSelectorArea', (chartType) => {
+        activeChartType = chartType;
+        renderChart(chartType);
+      });
+      chartSelector.render();
+      chartModulesLoaded = true;
+    }
+    renderChart(activeChartType);
+  } catch (err) {
+    console.error('Failed to initialize chart workspace:', err);
+  }
+}
+
+function renderChart(chartType = 'D1') {
+  if (!chartRenderer || !state.profile?.chart) return;
+  chartRenderer.render(state.profile.chart, chartType);
+}
+
+// ── Chat ──────────────────────────────────────────────────────
+function bindChat() {
+  $('sendBtn')?.addEventListener('click', handleSend);
+  $('chatInput')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+  });
+  // Auto-resize textarea
+  $('chatInput')?.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+  });
+  // Image upload
+  $('imageUpload')?.addEventListener('change', handleImageUpload);
+}
+
+function addMsg(role, text) {
   const div = document.createElement('div');
-  div.id = 'typingIndicator';
-  div.className = 'message assistant';
-  div.innerHTML = `<span style="font-size:12px; opacity:0.7;">Consulting the stars...</span>`;
-  chatThread.appendChild(div);
-  // chatThread.scrollTop = chatThread.scrollHeight; // Autoscroll disabled
+  div.className = `msg ${role}`;
+  if (role === 'assistant') {
+    // Typewriter effect
+    let i = 0;
+    const speed = 15;
+    function type() {
+      if (i < text.length) {
+        div.textContent += text.charAt(i);
+        i++;
+        $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+        setTimeout(type, speed);
+      }
+    }
+    type();
+  } else {
+    div.textContent = text;
+  }
+  $('chatMessages').appendChild(div);
+  $('chatMessages').scrollTo({ top: $('chatMessages').scrollHeight, behavior: 'smooth' });
 }
 
-function hideTyping() {
-  const el = document.getElementById('typingIndicator');
-  if (el) el.remove();
-}
+function showTyping() { $('typingIndicator')?.classList.add('show'); state.typing = true; }
+function hideTyping() { $('typingIndicator')?.classList.remove('show'); state.typing = false; }
 
 async function handleSend() {
-  const text = chatInput.value.trim();
-  if (!text) return;
-  
-  addMessage({ role: 'user', text });
-  chatInput.value = '';
-  toggleSendButton();
-  
-  await processUserMessage(text, {}, false);
-}
+  const input = $('chatInput');
+  const text = input.value.trim();
+  if (!text || state.typing) return;
+  if (!state.profileId) { toast('Please create your profile first.'); return; }
 
-async function processUserMessage(text, context = {}, isVoice = false) {
+  addMsg('user', text);
+  input.value = '';
+  input.style.height = 'auto';
   showTyping();
-  try {
-    // Construct History (Last 10 messages, excluding the current one which is 'text')
-    // The current message was just added to state.messages in handleSend, so it's the last one.
-    // We want the history *before* this message.
-    const history = state.messages
-        .slice(0, -1) // Exclude the very last message (current)
-        .slice(-10)   // Take last 10 of the remainder
-        .map(m => ({
-            role: m.role,
-            content: m.text || "" // Ensure content exists
-        }))
-        .filter(m => m.content.trim() !== ""); // Remove empty messages
 
-    const body = {
-      message: text,
-      context,
-      local_birth: state.profile || {},
-      chart_data: state.currentChart || null,
-      is_voice: isVoice,
-      history: history,
-    };
-    
+  try {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify({
+        message: text,
+        profile_id: state.profileId,
+        user_id: state.profileId,
+        service_mode: state.mode,
+        language: state.lang,
+        session_id: state.sessionId || '',
+      }),
     });
-    
+    hideTyping();
     const data = await res.json();
-    hideTyping();
-    
-    // Handle Reaction
-    if (data.reaction) {
-      const lastUserMsg = state.messages.filter(m => m.role === 'user').pop();
-      if (lastUserMsg) {
-        const el = document.getElementById(lastUserMsg.id);
-        if (el) {
-            const reactionDiv = document.createElement('div');
-            reactionDiv.className = 'reaction-bubble';
-            reactionDiv.textContent = data.reaction;
-            el.appendChild(reactionDiv);
-        }
-      }
-    }
-
-    // Handle UI Commands
-    if (data.command === 'SHOW_CHART') {
-        if (window.innerWidth <= 900) {
-            switchTab('dashboard');
-        } else {
-            // On desktop, maybe highlight the chart or scroll to it?
-            // For now, just ensure it's visible (it always is on desktop)
-            // Maybe a subtle flash?
-            chartContainer.style.boxShadow = "0 0 20px var(--accent-primary)";
-            setTimeout(() => chartContainer.style.boxShadow = "", 2000);
-        }
-    }
-
-    // Handle Response
-    if (data.messages && Array.isArray(data.messages)) {
-        // If this is a voice interaction, only show audio (no text)
-        if (isVoice && data.audio?.audio_base64) {
-            // Add a single message with just the audio player
-            const audioUrl = `data:audio/${data.audio.format};base64,${data.audio.audio_base64}`;
-            addMessage({ 
-                role: 'assistant', 
-                audioUrl: audioUrl
-            });
-            
-            // Auto-play the audio
-            const audio = new Audio(audioUrl);
-            audio.play().catch(() => {});
-        } else {
-            // Regular text response (with optional audio for text input)
-            for (let i = 0; i < data.messages.length; i++) {
-                const msgText = data.messages[i];
-                // First message is fast, others are slower to simulate thought/typing
-                const delay = i === 0 ? 500 : 2000; 
-                
-                await new Promise(r => setTimeout(r, delay));
-                
-                addMessage({ 
-                    role: 'assistant', 
-                    text: msgText,
-                });
-            }
-            
-            // For text input, if audio is present, attach it to last message
-            if (data.audio?.audio_base64) {
-                const audio = new Audio(`data:audio/${data.audio.format};base64,${data.audio.audio_base64}`);
-                audio.play().catch(() => {});
-                const lastMsgId = state.messages[state.messages.length - 1].id;
-                const lastMsgEl = document.getElementById(lastMsgId);
-                if (lastMsgEl) {
-                     const audioEl = document.createElement('audio');
-                     audioEl.controls = true;
-                     audioEl.src = `data:audio/${data.audio.format};base64,${data.audio.audio_base64}`;
-                     lastMsgEl.appendChild(audioEl);
-                }
-            }
-        }
-    }
-    
+    if (!res.ok) { addMsg('assistant', data.error || 'The stars are silent.'); return; }
+    if (data.session_id) state.sessionId = data.session_id;
+    if (data.remaining !== undefined) $('pQuestions').textContent = data.remaining;
+    addMsg('assistant', data.response);
   } catch (err) {
-    console.error("Chat Error:", err);
     hideTyping();
-    showToast('The stars are silent (Connection Error)');
-    addMessage({ role: 'assistant', text: "I apologize, but I cannot connect to the cosmic source right now. Please check your connection or try again." });
+    addMsg('assistant', 'Connection lost. Please try again.');
+    console.error('Chat error:', err);
   }
 }
 
-// Voice Logic
-async function toggleRecording() {
-  if (state.recording) {
-    state.mediaRecorder.stop();
-    return;
-  }
-  
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    state.mediaRecorder = new MediaRecorder(stream);
-    state.mediaChunks = [];
-    
-    state.mediaRecorder.ondataavailable = e => state.mediaChunks.push(e.data);
-    state.mediaRecorder.onstop = async () => {
-      state.recording = false;
-      micBtn.innerHTML = '<i data-lucide="mic"></i>';
-      lucide.createIcons();
-      
-      const blob = new Blob(state.mediaChunks, { type: 'audio/webm' });
-      const audioUrl = URL.createObjectURL(blob);
-      
-      addMessage({ role: 'user', audioUrl });
-      
-      const formData = new FormData();
-      formData.append('file', blob, 'voice.webm');
-      
-      try {
-        const res = await fetch('/api/stt', { method: 'POST', body: formData });
-        const data = await res.json();
-        if (data.transcript) {
-          await processUserMessage(data.transcript, {}, true); // isVoice = true
-        }
-      } catch (e) {
-        showToast('Voice processing failed');
-      }
-    };
-    
-    state.mediaRecorder.start();
-    state.recording = true;
-    micBtn.innerHTML = '<i data-lucide="square" style="fill:#ff5252; color:#ff5252;"></i>'; 
-    lucide.createIcons();
-    
-  } catch (e) {
-    showToast('Mic permission denied');
-  }
-}
+async function handleImageUpload(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  if (!state.profileId) { toast('Please create your profile first.'); return; }
 
-// Location Search
-function debounce(fn, delay) {
-  let timer;
-  return (...args) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => fn(...args), delay);
-  };
-}
-
-async function searchLocations(query) {
-  if (!query || query.length < 3) {
-    suggestionsEl.innerHTML = '';
-    suggestionsEl.classList.add('hidden');
-    return;
-  }
-  const url = `${NOMINATIM_ENDPOINT}?q=${encodeURIComponent(query)}&format=json&limit=5&addressdetails=1`;
-  try {
-    const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
-    const results = await response.json();
-    state.locationCandidates = results.map((item) => ({
-      display_name: item.display_name,
-      lat: item.lat,
-      lon: item.lon,
-    }));
-    renderLocationSuggestions();
-  } catch (error) {
-    console.warn('Location search error', error);
-  }
-}
-
-function renderLocationSuggestions() {
-  suggestionsEl.innerHTML = '';
-  if (state.locationCandidates.length > 0) {
-    suggestionsEl.classList.remove('hidden');
-    state.locationCandidates.forEach((item) => {
-      const div = document.createElement('div');
-      div.className = 'suggestion-item';
-      div.style.padding = '8px';
-      div.style.cursor = 'pointer';
-      div.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
-      div.textContent = item.display_name;
-      div.addEventListener('click', () => {
-        state.selectedLocation = item;
-        locationInput.value = item.display_name;
-        suggestionsEl.classList.add('hidden');
-      });
-      suggestionsEl.appendChild(div);
-    });
-  } else {
-    suggestionsEl.classList.add('hidden');
-  }
-}
-
-const debouncedLocationSearch = debounce(searchLocations, 400);
-
-// Chart Logic
-function splitDateParts(dateStr) {
-  const [year, month, day] = dateStr.split('-').map(Number);
-  return { year, month, day };
-}
-
-function splitTimeParts(timeStr) {
-  const [hour, minute, second = '0'] = timeStr.split(':');
-  return { hour: Number(hour), minute: Number(minute), second: Number(second) };
-}
-
-async function resolveTimezone(lat, lon, provided) {
-  if (provided) return { timeZone: provided, source: 'user' };
-  if (Intl?.DateTimeFormat) {
-    return { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, source: 'intl-fallback' };
-  }
-  return { timeZone: 'UTC', source: 'fallback' };
-}
-
-function computeOffsetMinutes(birthDate, birthTime, timeZone) {
-    const { year, month, day } = splitDateParts(birthDate);
-    const { hour, minute, second } = splitTimeParts(birthTime);
-    const targetMinutes = hour * 60 + minute + second / 60;
-    const referenceUtc = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
-    const formatter = new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hourCycle: 'h23',
-    });
-    const parts = formatter.formatToParts(referenceUtc).reduce((acc, part) => {
-      if (part.type !== 'literal') acc[part.type] = part.value;
-      return acc;
-    }, {});
-    const tzMinutes = Number(parts.hour) * 60 + Number(parts.minute) + Number(parts.second) / 60;
-    let offset = tzMinutes - targetMinutes;
-    if (offset > 720) offset -= 1440;
-    if (offset < -720) offset += 1440;
-    return Math.round(offset);
-}
-
-async function handleBirthForm(e) {
-  e.preventDefault();
-  const formData = new FormData(birthForm);
-  const raw = Object.fromEntries(formData.entries());
-  
-  const selected = state.selectedLocation;
-  if (!selected) {
-    showToast('Please select a location');
-    return;
-  }
-
-  try {
-    const normalized = parseInputs({ ...raw, lat: selected.lat, lon: selected.lon });
-    const tz = await resolveTimezone(selected.lat, selected.lon, normalized.time_zone);
-    
-    let offsetMinutes = 0;
+  const reader = new FileReader();
+  reader.onload = async function(ev) {
+    const base64 = ev.target.result;
+    addMsg('user', `📸 [Image uploaded: ${file.name}]`);
+    showTyping();
     try {
-      offsetMinutes = computeOffsetMinutes(normalized.birth_date, normalized.birth_time, tz.timeZone);
-    } catch (err) { console.error(err); }
-
-    const jd = julianDate({ dateString: normalized.birth_date, timeString: normalized.birth_time }, offsetMinutes);
-    const planets = calculatePlanets(jd, normalized.precision);
-    const asc = calculateAscendant(jd, Number(selected.lat), Number(selected.lon), normalized.precision);
-    const cusps = calculateHouses(asc.longitude, normalized.precision);
-    const houses = organizeHouses(planets, cusps);
-    const kpTable = buildKpTable(planets, cusps, normalized.precision);
-    const vimshottari = calculateVimshottariDasha(planets.Moon.longitude, jd, normalized.precision);
-    const wheel = generateSVGWheel({ longitude: asc.longitude }, { ...planets, Ascendant: asc }, cusps, {});
-    
-    const result = {
-      meta: { inputs: { ...normalized, timezone_offset_minutes: offsetMinutes } },
-      planets, ascendant: asc, cusps, houses, kp_table: kpTable, vimshottari, wheel,
-    };
-
-    state.currentChart = result;
-    saveProfile({
-      ...normalized,
-      lat: selected.lat,
-      lon: selected.lon,
-      location_text: selected.display_name,
-      timezone: tz.timeZone,
-    });
-    
-    birthModal.classList.add('hidden');
-    showToast('Stars aligned.');
-    
-    // Switch to dashboard to show chart
-    if (window.innerWidth > 900) {
-        // Already visible
-    } else {
-        switchTab('dashboard');
+      const res = await fetch('/api/analyze-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          image: base64,
+          profile_id: state.profileId,
+          service_mode: state.mode,
+        }),
+      });
+      hideTyping();
+      const data = await res.json();
+      if (data.error) { addMsg('assistant', data.error); return; }
+      addMsg('assistant', data.analysis || data.response || JSON.stringify(data));
+    } catch (err) {
+      hideTyping();
+      addMsg('assistant', 'Image analysis failed.');
     }
-    
-    processUserMessage("I've updated my chart. What do you see?");
-
-  } catch (err) {
-    console.error(err);
-    showToast('Calculation error');
-  }
+  };
+  reader.readAsDataURL(file);
+  e.target.value = ''; // reset
 }
 
-function updateDashboard() {
-    if (state.profile) {
-        birthCard.classList.remove('hidden');
-        document.getElementById('dispName').textContent = state.profile.name;
-        document.getElementById('dispDate').textContent = state.profile.birth_date;
-        document.getElementById('dispPlace').textContent = state.profile.location_text.split(',')[0];
-        
-        // If we have a calculated chart, render it
-        if (state.currentChart) {
-            // FIX: Ensure we are rendering the SVG string, not the object
-            // The generateSVGWheel function returns { svg: string, canvas_instructions: ... }
-            // So we need to access .svg property if it's an object, or just the string if it's already a string.
-            // Based on astro.js, it returns an object { svg, canvas_instructions }
-            
-            let svgContent = "";
-            if (typeof state.currentChart.wheel === 'string') {
-                svgContent = state.currentChart.wheel;
-            } else if (state.currentChart.wheel && state.currentChart.wheel.svg) {
-                svgContent = state.currentChart.wheel.svg;
-            }
-            
-            chartContainer.innerHTML = svgContent;
-            
-            // Make SVG responsive
-            const svg = chartContainer.querySelector('svg');
-            if (svg) {
-                svg.style.width = '100%';
-                svg.style.height = '100%';
-                // Add a glow filter
-                svg.style.filter = "drop-shadow(0 0 5px var(--accent-primary))";
-            }
-        } else {
-             chartContainer.innerHTML = `
-                <div class="empty-state">
-                    <i data-lucide="map"></i>
-                    <p>Chart ready to generate</p>
-                    <button class="cta-btn" id="regenChartBtn">View Chart</button>
-                </div>
-             `;
-             const btn = document.getElementById('regenChartBtn');
-             if(btn) btn.addEventListener('click', () => {
-                 birthModal.classList.remove('hidden');
-             });
-        }
-    } else {
-        birthCard.classList.add('hidden');
-        chartContainer.innerHTML = `
-            <div class="empty-state">
-                <i data-lucide="map"></i>
-                <p>No chart loaded</p>
-                <button class="cta-btn" id="createChartBtnInner">Create Birth Chart</button>
-            </div>
-        `;
-        document.getElementById('createChartBtnInner')?.addEventListener('click', () => birthModal.classList.remove('hidden'));
-    }
+// ── Library ───────────────────────────────────────────────────
+let activeFilter = 'all';
+
+function renderLibrary(filter) {
+  if (filter !== undefined) activeFilter = filter;
+  renderLibFilters();
+
+  const grid = $('libGrid');
+  if (!grid) return;
+  const books = activeFilter === 'all' ? BOOKS : BOOKS.filter(b => b.cats.includes(activeFilter));
+
+  grid.innerHTML = books.map(b => `
+    <div class="book-card glass">
+      <div class="book-title">${b.title}</div>
+      <div class="book-author">${b.author}</div>
+      <div class="book-desc">${b.desc}</div>
+      <div class="book-tags">
+        ${b.cats.map(c => `<span class="book-tag">${c}</span>`).join('')}
+      </div>
+      ${b.ai ? '<div class="ai-badge"><i data-lucide="sparkles"></i> AI-Integrated</div>' : ''}
+    </div>
+  `).join('');
+  lucide.createIcons();
 }
 
-// UI Helpers
-function toggleSendButton() {
-  if (chatInput.value.trim()) {
-    sendBtn.classList.remove('hidden');
-    micBtn.classList.add('hidden');
-  } else {
-    sendBtn.classList.add('hidden');
-    micBtn.classList.remove('hidden');
-  }
+function renderLibFilters() {
+  const el = $('libFilters');
+  if (!el) return;
+  const cats = ['all', ...new Set(BOOKS.flatMap(b => b.cats))];
+  el.innerHTML = cats.map(c =>
+    `<button class="filter-btn${c === activeFilter ? ' active' : ''}" data-cat="${c}">${c}</button>`
+  ).join('');
+  el.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => renderLibrary(btn.dataset.cat));
+  });
 }
-
-// Event Listeners
-// Event Listeners
-sendBtn.addEventListener('click', handleSend);
-micBtn.addEventListener('click', toggleRecording);
-chatInput.addEventListener('input', () => {
-  chatInput.style.height = 'auto';
-  chatInput.style.height = chatInput.scrollHeight + 'px';
-  toggleSendButton();
-});
-
-// Handle Enter key in chat input
-chatInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        handleSend();
-    }
-});
-
-createChartBtn?.addEventListener('click', () => birthModal.classList.remove('hidden'));
-editBirthBtn.addEventListener('click', () => {
-    birthModal.classList.remove('hidden');
-    if (state.profile) {
-        Object.keys(state.profile).forEach(key => {
-            if (birthForm.elements[key]) birthForm.elements[key].value = state.profile[key];
-        });
-        if (state.profile.location_text) {
-            state.selectedLocation = {
-                lat: state.profile.lat,
-                lon: state.profile.lon,
-                display_name: state.profile.location_text
-            };
-        }
-    }
-});
-
-closeModalBtn.addEventListener('click', () => birthModal.classList.add('hidden'));
-birthForm.addEventListener('submit', handleBirthForm);
-locationInput.addEventListener('input', (evt) => {
-    const query = evt.target.value.trim();
-    debouncedLocationSearch(query);
-});
-
-// Settings & Attach (Placeholders for now)
-const navSettings = document.getElementById('navSettings');
-if (navSettings) {
-    navSettings.addEventListener('click', () => {
-        showToast('Rituals & Settings coming soon');
-    });
-}
-
-const attachBtn = document.getElementById('attachBtn');
-if (attachBtn) {
-    attachBtn.addEventListener('click', () => {
-        showToast('Astral attachments not yet available');
-    });
-}
-
-// Close modal on outside click
-birthModal.addEventListener('click', (e) => {
-    if (e.target === birthModal) {
-        birthModal.classList.add('hidden');
-    }
-});
-
-// Quick Actions
-document.querySelectorAll('.chip-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const query = btn.dataset.query;
-        if (!state.currentChart) {
-            showToast('Please create your chart first');
-            birthModal.classList.remove('hidden');
-            return;
-        }
-        addMessage({ role: 'user', text: query });
-        processUserMessage(query);
-    });
-});
-
-// Close Dashboard (Mobile)
-const closeDashboardBtn = document.getElementById('closeDashboardBtn');
-if (closeDashboardBtn) {
-    closeDashboardBtn.addEventListener('click', () => {
-        switchTab('chat');
-    });
-}
-
-// Restore Session Logic
-async function restoreSession() {
-    if (state.profile) {
-        // We have a profile, let's re-calculate the chart silently
-        try {
-            const { birth_date, birth_time, lat, lon, precision, time_zone } = state.profile;
-            // We need to re-resolve timezone if not stored, but we stored it.
-            // Re-run calculation
-            const tz = state.profile.timezone || 'UTC';
-            
-            let offsetMinutes = 0;
-            try {
-               offsetMinutes = computeOffsetMinutes(birth_date, birth_time, tz);
-            } catch (err) { console.error(err); }
-
-            const jd = julianDate({ dateString: birth_date, timeString: birth_time }, offsetMinutes);
-            const planets = calculatePlanets(jd, precision || 4);
-            const asc = calculateAscendant(jd, Number(lat), Number(lon), precision || 4);
-            const cusps = calculateHouses(asc.longitude, precision || 4);
-            const houses = organizeHouses(planets, cusps);
-            const kpTable = buildKpTable(planets, cusps, precision || 4);
-            const vimshottari = calculateVimshottariDasha(planets.Moon.longitude, jd, precision || 4);
-            const wheel = generateSVGWheel({ longitude: asc.longitude }, { ...planets, Ascendant: asc }, cusps, {});
-            
-            const result = {
-              meta: { inputs: { ...state.profile, timezone_offset_minutes: offsetMinutes } },
-              planets, ascendant: asc, cusps, houses, kp_table: kpTable, vimshottari, wheel,
-            };
-            
-            state.currentChart = result;
-            updateDashboard();
-            
-            // Don't ask again, just welcome back
-            addMessage({ role: 'assistant', text: `Welcome back, ${state.profile.name}. Your chart is ready.` });
-            
-        } catch (e) {
-            console.error("Failed to restore session", e);
-            state.profile = null; // Corrupt data?
-            localStorage.removeItem('astroProfile');
-            addMessage({ role: 'assistant', text: 'Welcome, seeker. I am Astrix. To begin our journey, please provide your birth details in the dashboard.' });
-        }
-    } else {
-        addMessage({ role: 'assistant', text: 'Welcome, seeker. I am Astrix. To begin our journey, please provide your birth details in the dashboard.' });
-    }
-}
-
-// Daily Horoscope
-const dailyHoroscopeBtn = document.getElementById('dailyHoroscopeBtn');
-if (dailyHoroscopeBtn) {
-    dailyHoroscopeBtn.addEventListener('click', () => {
-        if (!state.currentChart) {
-            showToast('Please create your chart first');
-            birthModal.classList.remove('hidden');
-            return;
-        }
-        // Switch to chat
-        switchTab('chat');
-        const prompt = "What is my horoscope for today based on my chart?";
-        addMessage({ role: 'user', text: prompt });
-        processUserMessage(prompt);
-    });
-}
-
-// Init
-lucide.createIcons();
-restoreSession();

@@ -1,0 +1,1137 @@
+{
+  "record": {
+    "name": "Local Storage User",
+    "birth_details": {
+      "date": "1990-01-01",
+      "time": "12:00",
+      "lat": 19.076,
+      "lon": 72.8777
+    },
+    "chart": {
+      "ascendant": {
+        "longitude": 328.2878641733307,
+        "zodiac_sign": "Aquarius",
+        "degree_in_sign": 28.287864173330718,
+        "navamsa_sign": "Gemini",
+        "divisional_positions": {
+          "D1": {
+            "sign_index": 10,
+            "sign": "Aquarius"
+          },
+          "D2": {
+            "sign_index": 3,
+            "sign": "Cancer"
+          },
+          "D3": {
+            "sign_index": 6,
+            "sign": "Libra"
+          },
+          "D4": {
+            "sign_index": 7,
+            "sign": "Scorpio"
+          },
+          "D7": {
+            "sign_index": 4,
+            "sign": "Leo"
+          },
+          "D9": {
+            "sign_index": 2,
+            "sign": "Gemini"
+          },
+          "D10": {
+            "sign_index": 7,
+            "sign": "Scorpio"
+          },
+          "D12": {
+            "sign_index": 9,
+            "sign": "Capricorn"
+          },
+          "D16": {
+            "sign_index": 7,
+            "sign": "Scorpio"
+          },
+          "D20": {
+            "sign_index": 6,
+            "sign": "Libra"
+          },
+          "D24": {
+            "sign_index": 2,
+            "sign": "Gemini"
+          },
+          "D27": {
+            "sign_index": 9,
+            "sign": "Capricorn"
+          },
+          "D30": {
+            "sign_index": 4,
+            "sign": "Leo"
+          },
+          "D40": {
+            "sign_index": 1,
+            "sign": "Taurus"
+          },
+          "D45": {
+            "sign_index": 9,
+            "sign": "Capricorn"
+          },
+          "D60": {
+            "sign_index": 9,
+            "sign": "Capricorn"
+          }
+        }
+      },
+      "planets": {
+        "Sun": {
+          "longitude": 257.2309358127385,
+          "zodiac_sign": "Sagittarius",
+          "degree_in_sign": 17.230935812738494,
+          "navamsa_sign": "Virgo",
+          "nakshatra": "Purva Ashadha",
+          "nakshatra_idx": 20,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D2": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D3": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D4": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D7": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D9": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D10": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D12": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D16": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D20": {
+              "sign_index": 11,
+              "sign": "Pisces"
+            },
+            "D24": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D27": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D30": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D40": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D45": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D60": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            }
+          }
+        },
+        "Moon": {
+          "longitude": 309.2430060547132,
+          "zodiac_sign": "Aquarius",
+          "degree_in_sign": 9.243006054713192,
+          "navamsa_sign": "Sagittarius",
+          "nakshatra": "Shatabhisha",
+          "nakshatra_idx": 24,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D2": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D3": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D4": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D7": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D9": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D10": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D12": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D16": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D20": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D24": {
+              "sign_index": 11,
+              "sign": "Pisces"
+            },
+            "D27": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D30": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D40": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D45": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D60": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            }
+          }
+        },
+        "Mercury": {
+          "longitude": 272.08908387039855,
+          "zodiac_sign": "Capricorn",
+          "degree_in_sign": 2.0890838703985537,
+          "navamsa_sign": "Capricorn",
+          "nakshatra": "Uttara Ashadha",
+          "nakshatra_idx": 21,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D2": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D3": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D4": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D7": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D9": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D10": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D12": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D16": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D20": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D24": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D27": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D30": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D40": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D45": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D60": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            }
+          }
+        },
+        "Venus": {
+          "longitude": 282.6347098545052,
+          "zodiac_sign": "Capricorn",
+          "degree_in_sign": 12.634709854505218,
+          "navamsa_sign": "Aries",
+          "nakshatra": "Shravana",
+          "nakshatra_idx": 22,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D2": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D3": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D4": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D7": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D9": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D10": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D12": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D16": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D20": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D24": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D27": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D30": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D40": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D45": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D60": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            }
+          }
+        },
+        "Mars": {
+          "longitude": 226.41810541686502,
+          "zodiac_sign": "Scorpio",
+          "degree_in_sign": 16.418105416865018,
+          "navamsa_sign": "Scorpio",
+          "nakshatra": "Anuradha",
+          "nakshatra_idx": 17,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 7,
+              "sign": "Scorpio"
+            },
+            "D2": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D3": {
+              "sign_index": 11,
+              "sign": "Pisces"
+            },
+            "D4": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D7": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D9": {
+              "sign_index": 7,
+              "sign": "Scorpio"
+            },
+            "D10": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D12": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D16": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D20": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D24": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D27": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D30": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D40": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D45": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D60": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            }
+          }
+        },
+        "Jupiter": {
+          "longitude": 71.5682841437575,
+          "zodiac_sign": "Gemini",
+          "degree_in_sign": 11.568284143757495,
+          "navamsa_sign": "Capricorn",
+          "nakshatra": "Ardra",
+          "nakshatra_idx": 6,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D2": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D3": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D4": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D7": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D9": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D10": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D12": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D16": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D20": {
+              "sign_index": 7,
+              "sign": "Scorpio"
+            },
+            "D24": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D27": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D30": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D40": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D45": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D60": {
+              "sign_index": 6,
+              "sign": "Libra"
+            }
+          }
+        },
+        "Saturn": {
+          "longitude": 262.07628030050466,
+          "zodiac_sign": "Sagittarius",
+          "degree_in_sign": 22.076280300504664,
+          "navamsa_sign": "Libra",
+          "nakshatra": "Purva Ashadha",
+          "nakshatra_idx": 20,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D2": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D3": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D4": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D7": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D9": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D10": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D12": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D16": {
+              "sign_index": 7,
+              "sign": "Scorpio"
+            },
+            "D20": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D24": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D27": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D30": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D40": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D45": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D60": {
+              "sign_index": 4,
+              "sign": "Leo"
+            }
+          }
+        },
+        "Uranus": {
+          "longitude": 252.2043097042903,
+          "zodiac_sign": "Sagittarius",
+          "degree_in_sign": 12.204309704290296,
+          "navamsa_sign": "Cancer",
+          "nakshatra": "Mula",
+          "nakshatra_idx": 19,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D2": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D3": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D4": {
+              "sign_index": 11,
+              "sign": "Pisces"
+            },
+            "D7": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D9": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D10": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D12": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D16": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D20": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D24": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D27": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D30": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D40": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D45": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D60": {
+              "sign_index": 0,
+              "sign": "Aries"
+            }
+          }
+        },
+        "Neptune": {
+          "longitude": 258.45701068822336,
+          "zodiac_sign": "Sagittarius",
+          "degree_in_sign": 18.457010688223363,
+          "navamsa_sign": "Virgo",
+          "nakshatra": "Purva Ashadha",
+          "nakshatra_idx": 20,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D2": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D3": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D4": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D7": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D9": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D10": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D12": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D16": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D20": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D24": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D27": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D30": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D40": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D45": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D60": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            }
+          }
+        },
+        "Pluto": {
+          "longitude": 203.51219299951006,
+          "zodiac_sign": "Libra",
+          "degree_in_sign": 23.512192999510063,
+          "navamsa_sign": "Taurus",
+          "nakshatra": "Vishakha",
+          "nakshatra_idx": 16,
+          "is_retrograde": false,
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D2": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D3": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D4": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D7": {
+              "sign_index": 11,
+              "sign": "Pisces"
+            },
+            "D9": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D10": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D12": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D16": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D20": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D24": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D27": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D30": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D40": {
+              "sign_index": 7,
+              "sign": "Scorpio"
+            },
+            "D45": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D60": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            }
+          }
+        },
+        "Rahu": {
+          "longitude": 294.7142499063899,
+          "zodiac_sign": "Capricorn",
+          "degree_in_sign": 24.71424990638991,
+          "navamsa_sign": "Leo",
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 9,
+              "sign": "Capricorn"
+            },
+            "D2": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D3": {
+              "sign_index": 5,
+              "sign": "Virgo"
+            },
+            "D4": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D7": {
+              "sign_index": 8,
+              "sign": "Sagittarius"
+            },
+            "D9": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D10": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D12": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D16": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D20": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D24": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D27": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D30": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D40": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D45": {
+              "sign_index": 6,
+              "sign": "Libra"
+            },
+            "D60": {
+              "sign_index": 6,
+              "sign": "Libra"
+            }
+          }
+        },
+        "Ketu": {
+          "longitude": 114.71424990638991,
+          "zodiac_sign": "Cancer",
+          "degree_in_sign": 24.71424990638991,
+          "navamsa_sign": "Aquarius",
+          "divisional_positions": {
+            "D1": {
+              "sign_index": 3,
+              "sign": "Cancer"
+            },
+            "D2": {
+              "sign_index": 4,
+              "sign": "Leo"
+            },
+            "D3": {
+              "sign_index": 11,
+              "sign": "Pisces"
+            },
+            "D4": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D7": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D9": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D10": {
+              "sign_index": 7,
+              "sign": "Scorpio"
+            },
+            "D12": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D16": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D20": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D24": {
+              "sign_index": 10,
+              "sign": "Aquarius"
+            },
+            "D27": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D30": {
+              "sign_index": 1,
+              "sign": "Taurus"
+            },
+            "D40": {
+              "sign_index": 2,
+              "sign": "Gemini"
+            },
+            "D45": {
+              "sign_index": 0,
+              "sign": "Aries"
+            },
+            "D60": {
+              "sign_index": 0,
+              "sign": "Aries"
+            }
+          }
+        }
+      },
+      "houses": [
+        {
+          "cusp_number": 1,
+          "longitude": 328.2878641733307,
+          "zodiac_sign": "Aquarius"
+        },
+        {
+          "cusp_number": 2,
+          "longitude": 358.2878641733307,
+          "zodiac_sign": "Pisces"
+        },
+        {
+          "cusp_number": 3,
+          "longitude": 28.287864173330718,
+          "zodiac_sign": "Aries"
+        },
+        {
+          "cusp_number": 4,
+          "longitude": 58.28786417333072,
+          "zodiac_sign": "Taurus"
+        },
+        {
+          "cusp_number": 5,
+          "longitude": 88.28786417333072,
+          "zodiac_sign": "Gemini"
+        },
+        {
+          "cusp_number": 6,
+          "longitude": 118.28786417333072,
+          "zodiac_sign": "Cancer"
+        },
+        {
+          "cusp_number": 7,
+          "longitude": 148.28786417333072,
+          "zodiac_sign": "Leo"
+        },
+        {
+          "cusp_number": 8,
+          "longitude": 178.28786417333072,
+          "zodiac_sign": "Virgo"
+        },
+        {
+          "cusp_number": 9,
+          "longitude": 208.28786417333072,
+          "zodiac_sign": "Libra"
+        },
+        {
+          "cusp_number": 10,
+          "longitude": 238.28786417333072,
+          "zodiac_sign": "Scorpio"
+        },
+        {
+          "cusp_number": 11,
+          "longitude": 268.2878641733307,
+          "zodiac_sign": "Sagittarius"
+        },
+        {
+          "cusp_number": 12,
+          "longitude": 298.2878641733307,
+          "zodiac_sign": "Capricorn"
+        }
+      ],
+      "panchang": {
+        "tithi": "Shukla 5",
+        "yoga": "Siddhi",
+        "nakshatra": "Shatabhisha",
+        "nakshatra_lord": "TODO"
+      },
+      "ayanamsa": 23.717419110343457,
+      "jd": 2447893.000003793,
+      "divisional_chart_info": {
+        "D1": {
+          "name": "Rasi",
+          "purpose": "Physical body & overall life",
+          "divisions": 1
+        },
+        "D2": {
+          "name": "Hora",
+          "purpose": "Wealth & financial matters",
+          "divisions": 2
+        },
+        "D3": {
+          "name": "Drekkana",
+          "purpose": "Siblings & courage",
+          "divisions": 3
+        },
+        "D4": {
+          "name": "Chaturthamsa",
+          "purpose": "Property & fortune",
+          "divisions": 4
+        },
+        "D7": {
+          "name": "Saptamsa",
+          "purpose": "Children & progeny",
+          "divisions": 7
+        },
+        "D9": {
+          "name": "Navamsa",
+          "purpose": "Marriage & dharma",
+          "divisions": 9
+        },
+        "D10": {
+          "name": "Dasamsa",
+          "purpose": "Career & profession",
+          "divisions": 10
+        },
+        "D12": {
+          "name": "Dwadasamsa",
+          "purpose": "Parents & ancestors",
+          "divisions": 12
+        },
+        "D16": {
+          "name": "Shodasamsa",
+          "purpose": "Vehicles & comforts",
+          "divisions": 16
+        },
+        "D20": {
+          "name": "Vimsamsa",
+          "purpose": "Spiritual pursuits",
+          "divisions": 20
+        },
+        "D24": {
+          "name": "Chaturvimsamsa",
+          "purpose": "Education & learning",
+          "divisions": 24
+        },
+        "D27": {
+          "name": "Bhamsa",
+          "purpose": "Strength & weakness",
+          "divisions": 27
+        },
+        "D30": {
+          "name": "Trimsamsa",
+          "purpose": "Evils & misfortunes",
+          "divisions": 30
+        },
+        "D40": {
+          "name": "Khavedamsa",
+          "purpose": "Auspicious effects",
+          "divisions": 40
+        },
+        "D45": {
+          "name": "Akshavedamsa",
+          "purpose": "General welfare",
+          "divisions": 45
+        },
+        "D60": {
+          "name": "Shashtiamsa",
+          "purpose": "Karma & past life",
+          "divisions": 60
+        }
+      }
+    },
+    "created_at": "2025-12-01T00:02:40.845990"
+  },
+  "metadata": {
+    "id": "9458c6ac-3ba4-4148-9d63-651abedc898a"
+  }
+}

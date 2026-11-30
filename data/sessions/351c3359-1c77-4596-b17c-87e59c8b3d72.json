@@ -1,0 +1,20 @@
+{
+  "id": "351c3359-1c77-4596-b17c-87e59c8b3d72",
+  "user_id": "59966546-b1b4-4acb-8f41-aa91b55164fd",
+  "service_id": "vedic",
+  "created_at": "2026-02-11T19:49:09.086626",
+  "messages": [
+    {
+      "id": "fa0db7d6-a736-44e2-bea3-b1645ad2cf41",
+      "role": "user",
+      "content": "will live a happy lifw",
+      "timestamp": "2026-02-11T19:49:09.089055"
+    },
+    {
+      "id": "2b3b0eba-34bc-416c-b6e5-4d29ae3f831f",
+      "role": "assistant",
+      "content": "My friend, with the Sun in Leo, your ego and vitality are indeed strong, as stated in the Brihat Parashara Hora Shastra (BPHS Ch 44). The Moon in Virgo, as mentioned in BPHS Ch 30, brings a sense of mental peace, but also a possibility of deception, which you must be cautious of. Overall, with hard work and attention to your emotions, you can navigate life's challenges and find happiness, as guided by the principles of the Brihat Jataka.",
+      "timestamp": "2026-02-11T19:49:57.775225"
+    }
+  ]
+}

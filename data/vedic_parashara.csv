@@ -1,0 +1,109 @@
+key_id,shloka_ref,prediction_hinglish,yoga_name
+sun_aries,BPHS Ch 31: Sun in Aries,Shastra ke hisab se Sun Aries mein ego aur vitality deta hai. dhoka mil sakta hai.,Uchcha (Exalted)
+sun_taurus,BPHS Ch 38: Sun in Taurus,"Bhai, Sun Taurus mein hai. ego aur vitality badh jayega. Parashara kehta hai ki hard work karna.",General Placement
+sun_gemini,BPHS Ch 43: Sun in Gemini,"Bhai, Sun Gemini mein hai. ego aur vitality badh jayega. Parashara kehta hai ki meditation karna.",General Placement
+sun_cancer,BPHS Ch 21: Sun in Cancer,Sun agar Cancer mein ho toh ego aur vitality strong hota hai. bado ki izzat karna dhyaan rakhna.,General Placement
+sun_leo,BPHS Ch 44: Sun in Leo,Sun agar Leo mein ho toh ego aur vitality strong hota hai. hard work karna dhyaan rakhna.,General Placement
+sun_virgo,BPHS Ch 24: Sun in Virgo,Shastra ke hisab se Sun Virgo mein ego aur vitality deta hai. soch samajh kar bolna.,General Placement
+sun_libra,BPHS Ch 45: Sun in Libra,"Dekho, Sun in Libra ka matlab hai ego aur vitality. Thoda soch samajh kar bolna karna padega.",Neecha (Debilitated)
+sun_scorpio,BPHS Ch 45: Sun in Scorpio,"Dekho, Sun in Scorpio ka matlab hai ego aur vitality. Thoda ego control mein rakhna karna padega.",General Placement
+sun_sagittarius,BPHS Ch 24: Sun in Sagittarius,"Bhai, Sun Sagittarius mein hai. ego aur vitality badh jayega. Parashara kehta hai ki soch samajh kar bolna.",General Placement
+sun_capricorn,BPHS Ch 47: Sun in Capricorn,"Dekho, Sun in Capricorn ka matlab hai ego aur vitality. Thoda soch samajh kar bolna karna padega.",General Placement
+sun_aquarius,BPHS Ch 20: Sun in Aquarius,Shastra ke hisab se Sun Aquarius mein ego aur vitality deta hai. ego control mein rakhna.,General Placement
+sun_pisces,BPHS Ch 48: Sun in Pisces,"Bhai, Sun Pisces mein hai. ego aur vitality badh jayega. Parashara kehta hai ki soch samajh kar bolna.",General Placement
+moon_aries,BPHS Ch 20: Moon in Aries,Moon agar Aries mein ho toh mann ki shanti strong hota hai. ego control mein rakhna dhyaan rakhna.,General Placement
+moon_taurus,BPHS Ch 45: Moon in Taurus,"Dekho, Moon in Taurus ka matlab hai mann ki shanti. Thoda dhoka mil sakta hai karna padega.",General Placement
+moon_gemini,BPHS Ch 40: Moon in Gemini,Moon agar Gemini mein ho toh mann ki shanti strong hota hai. meditation karna dhyaan rakhna.,General Placement
+moon_cancer,BPHS Ch 37: Moon in Cancer,"Dekho, Moon in Cancer ka matlab hai mann ki shanti. Thoda hard work karna karna padega.",General Placement
+moon_leo,BPHS Ch 40: Moon in Leo,Moon agar Leo mein ho toh mann ki shanti strong hota hai. soch samajh kar bolna dhyaan rakhna.,General Placement
+moon_virgo,BPHS Ch 30: Moon in Virgo,"Dekho, Moon in Virgo ka matlab hai mann ki shanti. Thoda dhoka mil sakta hai karna padega.",General Placement
+moon_libra,BPHS Ch 21: Moon in Libra,"Dekho, Moon in Libra ka matlab hai mann ki shanti. Thoda bado ki izzat karna karna padega.",General Placement
+moon_scorpio,BPHS Ch 40: Moon in Scorpio,Shastra ke hisab se Moon Scorpio mein mann ki shanti deta hai. hard work karna.,General Placement
+moon_sagittarius,BPHS Ch 42: Moon in Sagittarius,"Dekho, Moon in Sagittarius ka matlab hai mann ki shanti. Thoda hard work karna karna padega.",General Placement
+moon_capricorn,BPHS Ch 42: Moon in Capricorn,Moon agar Capricorn mein ho toh mann ki shanti strong hota hai. bado ki izzat karna dhyaan rakhna.,General Placement
+moon_aquarius,BPHS Ch 37: Moon in Aquarius,Shastra ke hisab se Moon Aquarius mein mann ki shanti deta hai. gussa mat karna.,General Placement
+moon_pisces,BPHS Ch 27: Moon in Pisces,"Dekho, Moon in Pisces ka matlab hai mann ki shanti. Thoda bado ki izzat karna karna padega.",General Placement
+mars_aries,BPHS Ch 42: Mars in Aries,Mars agar Aries mein ho toh energy aur gussa strong hota hai. ego control mein rakhna dhyaan rakhna.,General Placement
+mars_taurus,BPHS Ch 45: Mars in Taurus,Mars agar Taurus mein ho toh energy aur gussa strong hota hai. soch samajh kar bolna dhyaan rakhna.,General Placement
+mars_gemini,BPHS Ch 27: Mars in Gemini,Shastra ke hisab se Mars Gemini mein energy aur gussa deta hai. kharcha kam karna.,General Placement
+mars_cancer,BPHS Ch 49: Mars in Cancer,Mars agar Cancer mein ho toh energy aur gussa strong hota hai. soch samajh kar bolna dhyaan rakhna.,General Placement
+mars_leo,BPHS Ch 49: Mars in Leo,"Dekho, Mars in Leo ka matlab hai energy aur gussa. Thoda soch samajh kar bolna karna padega.",General Placement
+mars_virgo,BPHS Ch 22: Mars in Virgo,"Bhai, Mars Virgo mein hai. energy aur gussa badh jayega. Parashara kehta hai ki kharcha kam karna.",General Placement
+mars_libra,BPHS Ch 37: Mars in Libra,Shastra ke hisab se Mars Libra mein energy aur gussa deta hai. ego control mein rakhna.,General Placement
+mars_scorpio,BPHS Ch 44: Mars in Scorpio,"Dekho, Mars in Scorpio ka matlab hai energy aur gussa. Thoda kharcha kam karna karna padega.",General Placement
+mars_sagittarius,BPHS Ch 46: Mars in Sagittarius,Shastra ke hisab se Mars Sagittarius mein energy aur gussa deta hai. meditation karna.,General Placement
+mars_capricorn,BPHS Ch 45: Mars in Capricorn,Mars agar Capricorn mein ho toh energy aur gussa strong hota hai. soch samajh kar bolna dhyaan rakhna.,General Placement
+mars_aquarius,BPHS Ch 29: Mars in Aquarius,"Bhai, Mars Aquarius mein hai. energy aur gussa badh jayega. Parashara kehta hai ki dhoka mil sakta hai.",General Placement
+mars_pisces,BPHS Ch 20: Mars in Pisces,Shastra ke hisab se Mars Pisces mein energy aur gussa deta hai. soch samajh kar bolna.,General Placement
+mercury_aries,BPHS Ch 47: Mercury in Aries,"Dekho, Mercury in Aries ka matlab hai buddhi aur vyapaar. Thoda soch samajh kar bolna karna padega.",General Placement
+mercury_taurus,BPHS Ch 44: Mercury in Taurus,"Dekho, Mercury in Taurus ka matlab hai buddhi aur vyapaar. Thoda gussa mat karna karna padega.",General Placement
+mercury_gemini,BPHS Ch 38: Mercury in Gemini,"Dekho, Mercury in Gemini ka matlab hai buddhi aur vyapaar. Thoda gussa mat karna karna padega.",General Placement
+mercury_cancer,BPHS Ch 36: Mercury in Cancer,Mercury agar Cancer mein ho toh buddhi aur vyapaar strong hota hai. kharcha kam karna dhyaan rakhna.,General Placement
+mercury_leo,BPHS Ch 34: Mercury in Leo,Mercury agar Leo mein ho toh buddhi aur vyapaar strong hota hai. gussa mat karna dhyaan rakhna.,General Placement
+mercury_virgo,BPHS Ch 40: Mercury in Virgo,Shastra ke hisab se Mercury Virgo mein buddhi aur vyapaar deta hai. hard work karna.,General Placement
+mercury_libra,BPHS Ch 30: Mercury in Libra,"Dekho, Mercury in Libra ka matlab hai buddhi aur vyapaar. Thoda dhoka mil sakta hai karna padega.",General Placement
+mercury_scorpio,BPHS Ch 27: Mercury in Scorpio,Shastra ke hisab se Mercury Scorpio mein buddhi aur vyapaar deta hai. soch samajh kar bolna.,General Placement
+mercury_sagittarius,BPHS Ch 20: Mercury in Sagittarius,Mercury agar Sagittarius mein ho toh buddhi aur vyapaar strong hota hai. hard work karna dhyaan rakhna.,General Placement
+mercury_capricorn,BPHS Ch 49: Mercury in Capricorn,Shastra ke hisab se Mercury Capricorn mein buddhi aur vyapaar deta hai. ego control mein rakhna.,General Placement
+mercury_aquarius,BPHS Ch 50: Mercury in Aquarius,Mercury agar Aquarius mein ho toh buddhi aur vyapaar strong hota hai. hard work karna dhyaan rakhna.,General Placement
+mercury_pisces,BPHS Ch 37: Mercury in Pisces,"Dekho, Mercury in Pisces ka matlab hai buddhi aur vyapaar. Thoda bado ki izzat karna karna padega.",General Placement
+jupiter_aries,BPHS Ch 48: Jupiter in Aries,Shastra ke hisab se Jupiter Aries mein gyaan aur luck deta hai. kharcha kam karna.,General Placement
+jupiter_taurus,BPHS Ch 39: Jupiter in Taurus,Shastra ke hisab se Jupiter Taurus mein gyaan aur luck deta hai. meditation karna.,General Placement
+jupiter_gemini,BPHS Ch 28: Jupiter in Gemini,Shastra ke hisab se Jupiter Gemini mein gyaan aur luck deta hai. kharcha kam karna.,General Placement
+jupiter_cancer,BPHS Ch 30: Jupiter in Cancer,Jupiter agar Cancer mein ho toh gyaan aur luck strong hota hai. soch samajh kar bolna dhyaan rakhna.,General Placement
+jupiter_leo,BPHS Ch 22: Jupiter in Leo,Jupiter agar Leo mein ho toh gyaan aur luck strong hota hai. hard work karna dhyaan rakhna.,General Placement
+jupiter_virgo,BPHS Ch 36: Jupiter in Virgo,"Dekho, Jupiter in Virgo ka matlab hai gyaan aur luck. Thoda gussa mat karna karna padega.",General Placement
+jupiter_libra,BPHS Ch 32: Jupiter in Libra,Shastra ke hisab se Jupiter Libra mein gyaan aur luck deta hai. soch samajh kar bolna.,General Placement
+jupiter_scorpio,BPHS Ch 46: Jupiter in Scorpio,Shastra ke hisab se Jupiter Scorpio mein gyaan aur luck deta hai. bado ki izzat karna.,General Placement
+jupiter_sagittarius,BPHS Ch 33: Jupiter in Sagittarius,Jupiter agar Sagittarius mein ho toh gyaan aur luck strong hota hai. kharcha kam karna dhyaan rakhna.,General Placement
+jupiter_capricorn,BPHS Ch 21: Jupiter in Capricorn,Shastra ke hisab se Jupiter Capricorn mein gyaan aur luck deta hai. meditation karna.,General Placement
+jupiter_aquarius,BPHS Ch 20: Jupiter in Aquarius,"Dekho, Jupiter in Aquarius ka matlab hai gyaan aur luck. Thoda ego control mein rakhna karna padega.",General Placement
+jupiter_pisces,BPHS Ch 50: Jupiter in Pisces,Shastra ke hisab se Jupiter Pisces mein gyaan aur luck deta hai. gussa mat karna.,General Placement
+venus_aries,BPHS Ch 29: Venus in Aries,"Bhai, Venus Aries mein hai. pyaar aur luxury badh jayega. Parashara kehta hai ki hard work karna.",General Placement
+venus_taurus,BPHS Ch 43: Venus in Taurus,"Dekho, Venus in Taurus ka matlab hai pyaar aur luxury. Thoda kharcha kam karna karna padega.",General Placement
+venus_gemini,BPHS Ch 20: Venus in Gemini,Shastra ke hisab se Venus Gemini mein pyaar aur luxury deta hai. meditation karna.,General Placement
+venus_cancer,BPHS Ch 38: Venus in Cancer,"Bhai, Venus Cancer mein hai. pyaar aur luxury badh jayega. Parashara kehta hai ki meditation karna.",General Placement
+venus_leo,BPHS Ch 31: Venus in Leo,"Dekho, Venus in Leo ka matlab hai pyaar aur luxury. Thoda soch samajh kar bolna karna padega.",General Placement
+venus_virgo,BPHS Ch 48: Venus in Virgo,"Dekho, Venus in Virgo ka matlab hai pyaar aur luxury. Thoda kharcha kam karna karna padega.",General Placement
+venus_libra,BPHS Ch 33: Venus in Libra,"Dekho, Venus in Libra ka matlab hai pyaar aur luxury. Thoda hard work karna karna padega.",General Placement
+venus_scorpio,BPHS Ch 46: Venus in Scorpio,Shastra ke hisab se Venus Scorpio mein pyaar aur luxury deta hai. meditation karna.,General Placement
+venus_sagittarius,BPHS Ch 33: Venus in Sagittarius,Shastra ke hisab se Venus Sagittarius mein pyaar aur luxury deta hai. soch samajh kar bolna.,General Placement
+venus_capricorn,BPHS Ch 47: Venus in Capricorn,Shastra ke hisab se Venus Capricorn mein pyaar aur luxury deta hai. dhoka mil sakta hai.,General Placement
+venus_aquarius,BPHS Ch 24: Venus in Aquarius,"Bhai, Venus Aquarius mein hai. pyaar aur luxury badh jayega. Parashara kehta hai ki ego control mein rakhna.",General Placement
+venus_pisces,BPHS Ch 39: Venus in Pisces,"Bhai, Venus Pisces mein hai. pyaar aur luxury badh jayega. Parashara kehta hai ki spiritual rehna.",General Placement
+saturn_aries,BPHS Ch 36: Saturn in Aries,Shastra ke hisab se Saturn Aries mein mehnat aur discipline deta hai. bado ki izzat karna.,General Placement
+saturn_taurus,BPHS Ch 43: Saturn in Taurus,Shastra ke hisab se Saturn Taurus mein mehnat aur discipline deta hai. hard work karna.,General Placement
+saturn_gemini,BPHS Ch 36: Saturn in Gemini,"Dekho, Saturn in Gemini ka matlab hai mehnat aur discipline. Thoda bado ki izzat karna karna padega.",General Placement
+saturn_cancer,BPHS Ch 26: Saturn in Cancer,Shastra ke hisab se Saturn Cancer mein mehnat aur discipline deta hai. dhoka mil sakta hai.,General Placement
+saturn_leo,BPHS Ch 26: Saturn in Leo,Saturn agar Leo mein ho toh mehnat aur discipline strong hota hai. hard work karna dhyaan rakhna.,General Placement
+saturn_virgo,BPHS Ch 23: Saturn in Virgo,"Dekho, Saturn in Virgo ka matlab hai mehnat aur discipline. Thoda hard work karna karna padega.",General Placement
+saturn_libra,BPHS Ch 33: Saturn in Libra,"Bhai, Saturn Libra mein hai. mehnat aur discipline badh jayega. Parashara kehta hai ki meditation karna.",General Placement
+saturn_scorpio,BPHS Ch 25: Saturn in Scorpio,"Bhai, Saturn Scorpio mein hai. mehnat aur discipline badh jayega. Parashara kehta hai ki soch samajh kar bolna.",General Placement
+saturn_sagittarius,BPHS Ch 20: Saturn in Sagittarius,"Bhai, Saturn Sagittarius mein hai. mehnat aur discipline badh jayega. Parashara kehta hai ki hard work karna.",General Placement
+saturn_capricorn,BPHS Ch 34: Saturn in Capricorn,"Bhai, Saturn Capricorn mein hai. mehnat aur discipline badh jayega. Parashara kehta hai ki soch samajh kar bolna.",General Placement
+saturn_aquarius,BPHS Ch 32: Saturn in Aquarius,"Dekho, Saturn in Aquarius ka matlab hai mehnat aur discipline. Thoda bado ki izzat karna karna padega.",General Placement
+saturn_pisces,BPHS Ch 24: Saturn in Pisces,"Bhai, Saturn Pisces mein hai. mehnat aur discipline badh jayega. Parashara kehta hai ki meditation karna.",General Placement
+rahu_aries,BPHS Ch 26: Rahu in Aries,"Bhai, Rahu Aries mein hai. illusion aur desire badh jayega. Parashara kehta hai ki soch samajh kar bolna.",General Placement
+rahu_taurus,BPHS Ch 45: Rahu in Taurus,"Bhai, Rahu Taurus mein hai. illusion aur desire badh jayega. Parashara kehta hai ki hard work karna.",General Placement
+rahu_gemini,BPHS Ch 21: Rahu in Gemini,Shastra ke hisab se Rahu Gemini mein illusion aur desire deta hai. gussa mat karna.,General Placement
+rahu_cancer,BPHS Ch 46: Rahu in Cancer,Shastra ke hisab se Rahu Cancer mein illusion aur desire deta hai. soch samajh kar bolna.,General Placement
+rahu_leo,BPHS Ch 38: Rahu in Leo,Rahu agar Leo mein ho toh illusion aur desire strong hota hai. soch samajh kar bolna dhyaan rakhna.,General Placement
+rahu_virgo,BPHS Ch 40: Rahu in Virgo,"Bhai, Rahu Virgo mein hai. illusion aur desire badh jayega. Parashara kehta hai ki bado ki izzat karna.",General Placement
+rahu_libra,BPHS Ch 28: Rahu in Libra,"Bhai, Rahu Libra mein hai. illusion aur desire badh jayega. Parashara kehta hai ki ego control mein rakhna.",General Placement
+rahu_scorpio,BPHS Ch 29: Rahu in Scorpio,Rahu agar Scorpio mein ho toh illusion aur desire strong hota hai. bado ki izzat karna dhyaan rakhna.,General Placement
+rahu_sagittarius,BPHS Ch 28: Rahu in Sagittarius,"Bhai, Rahu Sagittarius mein hai. illusion aur desire badh jayega. Parashara kehta hai ki meditation karna.",General Placement
+rahu_capricorn,BPHS Ch 36: Rahu in Capricorn,"Dekho, Rahu in Capricorn ka matlab hai illusion aur desire. Thoda kharcha kam karna karna padega.",General Placement
+rahu_aquarius,BPHS Ch 46: Rahu in Aquarius,"Dekho, Rahu in Aquarius ka matlab hai illusion aur desire. Thoda dhoka mil sakta hai karna padega.",General Placement
+rahu_pisces,BPHS Ch 25: Rahu in Pisces,Shastra ke hisab se Rahu Pisces mein illusion aur desire deta hai. bado ki izzat karna.,General Placement
+ketu_aries,BPHS Ch 38: Ketu in Aries,Shastra ke hisab se Ketu Aries mein detachment aur moksha deta hai. kharcha kam karna.,General Placement
+ketu_taurus,BPHS Ch 50: Ketu in Taurus,Ketu agar Taurus mein ho toh detachment aur moksha strong hota hai. dhoka mil sakta hai dhyaan rakhna.,General Placement
+ketu_gemini,BPHS Ch 37: Ketu in Gemini,Ketu agar Gemini mein ho toh detachment aur moksha strong hota hai. gussa mat karna dhyaan rakhna.,General Placement
+ketu_cancer,BPHS Ch 29: Ketu in Cancer,Shastra ke hisab se Ketu Cancer mein detachment aur moksha deta hai. spiritual rehna.,General Placement
+ketu_leo,BPHS Ch 37: Ketu in Leo,"Bhai, Ketu Leo mein hai. detachment aur moksha badh jayega. Parashara kehta hai ki gussa mat karna.",General Placement
+ketu_virgo,BPHS Ch 45: Ketu in Virgo,Ketu agar Virgo mein ho toh detachment aur moksha strong hota hai. spiritual rehna dhyaan rakhna.,General Placement
+ketu_libra,BPHS Ch 37: Ketu in Libra,Ketu agar Libra mein ho toh detachment aur moksha strong hota hai. dhoka mil sakta hai dhyaan rakhna.,General Placement
+ketu_scorpio,BPHS Ch 44: Ketu in Scorpio,"Dekho, Ketu in Scorpio ka matlab hai detachment aur moksha. Thoda dhoka mil sakta hai karna padega.",General Placement
+ketu_sagittarius,BPHS Ch 24: Ketu in Sagittarius,Shastra ke hisab se Ketu Sagittarius mein detachment aur moksha deta hai. hard work karna.,General Placement
+ketu_capricorn,BPHS Ch 23: Ketu in Capricorn,"Bhai, Ketu Capricorn mein hai. detachment aur moksha badh jayega. Parashara kehta hai ki kharcha kam karna.",General Placement
+ketu_aquarius,BPHS Ch 39: Ketu in Aquarius,Ketu agar Aquarius mein ho toh detachment aur moksha strong hota hai. gussa mat karna dhyaan rakhna.,General Placement
+ketu_pisces,BPHS Ch 41: Ketu in Pisces,"Dekho, Ketu in Pisces ka matlab hai detachment aur moksha. Thoda ego control mein rakhna karna padega.",General Placement

@@ -1,0 +1,20 @@
+{
+  "id": "78d750cd-f320-4217-9e2b-999c5d76a7a7",
+  "user_id": "37671dbd-b2e0-48e2-a3d4-f81cabf3f531",
+  "service_id": "vedic",
+  "created_at": "2026-02-12T15:19:44.288082",
+  "messages": [
+    {
+      "id": "cd288b0c-9d37-4678-ab0e-bb8a5aa27471",
+      "role": "user",
+      "content": "What does the universe have in store for me today?",
+      "timestamp": "2026-02-12T15:19:44.290403"
+    },
+    {
+      "id": "59dbe948-f49d-460f-9dd6-f76ed83aedd8",
+      "role": "assistant",
+      "content": "According to the celestial transits, with the Sun in Capricorn and Moon in Sagittarius, today may bring a sense of ambition and adventure. As per the Brihat Parashara Hora Shastra, your Sun in Leo indicates strong ego and vitality, which may be heightened today. Be mindful of your emotions and actions, as the Moon in Virgo, as mentioned in BPHS Ch 30, can sometimes bring unexpected twists and turns. May you navigate the day with balance and harmony.",
+      "timestamp": "2026-02-12T15:20:59.025682"
+    }
+  ]
+}
